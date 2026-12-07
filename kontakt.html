@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1830">
+  <meta name="description" content="Skontaktuj się z autorem aplikacji Serwis HVAC. Prześlij pytanie, sugestię lub zgłoś problem.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kontakt z autorem – Serwis HVAC">
+  <meta property="og:description" content="Formularz kontaktowy aplikacji Serwis HVAC.">
+  <title>Kontakt z autorem – Serwis HVAC</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">HVAC</span><span>SERWIS <b>HVAC</b></span></a>
+  <button class="menu-toggle" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+  <nav class="main-nav" aria-label="Główna nawigacja">
+    <a href="index.html#mozliwosci">Możliwości</a><a href="index.html#o-aplikacji">O aplikacji</a><a href="index.html#pobierz">Pobierz</a><a href="kontakt.html" aria-current="page">Kontakt</a>
+  </nav>
+  <a class="button button-small header-cta" href="https://play.google.com/store/apps/details?id=pl.lucas.myapplication" target="_blank" rel="noopener">Pobierz aplikację <span>↗</span></a>
+</header>
+<main class="contact-main">
+  <section class="contact-intro">
+    <div class="eyebrow"><span class="pulse"></span> KONTAKT</div>
+    <h1>Porozmawiajmy<br><span>o Serwis HVAC.</span></h1>
+    <p>Masz pytanie dotyczące aplikacji, pomysł na usprawnienie albo chcesz zgłosić problem? Napisz wiadomość do autora.</p>
+    <div class="contact-direct"><span class="contact-direct-icon">@</span><div><small>ADRES E-MAIL</small><a href="mailto:serwishvac.app@gmail.com">serwishvac.app@gmail.com</a></div></div>
+    <p class="contact-author">Aplikacja Serwis HVAC jest rozwijana hobbystycznie przez autora działającego pod nazwą LuCaS.</p>
+  </section>
+  <section class="contact-form-wrap" aria-labelledby="contact-title">
+    <div class="contact-form-heading"><div class="eyebrow">FORMULARZ WIADOMOŚCI</div><h2 id="contact-title">Napisz do autora</h2><p>Pola oznaczone * są wymagane.</p></div>
+    <form id="contact-form" class="contact-form">
+      <label for="contact-email">Twój adres e-mail <span>*</span></label>
+      <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="np. jan@example.com" maxlength="254" required>
+      <label for="contact-subject">Temat wiadomości <span>*</span></label>
+      <input id="contact-subject" name="subject" type="text" placeholder="Czego dotyczy wiadomość?" maxlength="120" required>
+      <label for="contact-message">Treść wiadomości <span>*</span></label>
+      <textarea id="contact-message" name="message" rows="7" maxlength="5000" placeholder="Wpisz treść wiadomości…" required></textarea>
+      <label class="contact-confirm"><input id="contact-confirm" type="checkbox" required><span>Rozumiem, że po kliknięciu przycisku otworzy się mój program pocztowy z przygotowaną wiadomością. Strona nie wysyła ani nie zapisuje formularza na serwerze. <b>*</b></span></label>
+      <button class="button contact-submit" type="submit">Przygotuj wiadomość <span>↗</span></button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite">Wiadomość zostanie przygotowana w Twojej aplikacji pocztowej. Przed wysłaniem możesz ją sprawdzić i edytować.</p>
+    </form>
+  </section>
+</main>
+<footer class="site-footer">
+  <a class="brand footer-brand" href="index.html"><span class="brand-mark">HVAC</span><span>SERWIS <b>HVAC</b></span></a>
+  <p>Mobilne narzędzie dla branży klimatyzacji, chłodnictwa i wentylacji.</p>
+  <div class="footer-bottom"><span>© <span id="year"></span> Serwis HVAC</span><span class="footer-links"><a href="kontakt.html">Kontakt z autorem</a><a href="index.html">Strona główna</a></span></div>
+  <p class="legal-note">Kontakt: <a href="mailto:serwishvac.app@gmail.com">serwishvac.app@gmail.com</a>. Formularz korzysta z programu pocztowego użytkownika.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
