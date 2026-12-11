@@ -1,96 +1,523 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#102d4f">
-  <meta name="description" content="Serwis HVAC – praktyczna aplikacja Android dla serwisantów klimatyzacji, chłodnictwa i HVAC. Klienci, urządzenia, zlecenia, dokumentacja i narzędzia serwisowe.">
-  <title>Serwis HVAC – narzędzie dla serwisantów</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>Serwis HVAC – aplikacja dla serwisantów HVAC</title>
+  <meta name="description" content="Serwis HVAC – mobilna aplikacja dla serwisantów klimatyzacji, chłodnictwa i pomp ciepła. Zlecenia, klienci, urządzenia, magazyn i raporty.">
+
   <style>
-    :root{--navy:#102d4f;--blue:#2878b5;--cyan:#56c5dc;--ink:#142235;--muted:#607086;--paper:#f4f7fb;--line:#e1e8f0;--white:#fff;--shadow:0 18px 55px rgba(16,45,79,.12)}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font-family:"DM Sans",Arial,sans-serif;line-height:1.6}a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(225,232,240,.85)}
-    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;color:var(--navy)}
-    .brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(145deg,var(--blue),var(--navy));font-size:22px;box-shadow:0 7px 18px rgba(40,120,181,.25)}
-    nav{display:flex;align-items:center;gap:24px}nav a{font-size:14px;font-weight:600;color:#526277;text-decoration:none}nav a:hover,footer a:hover{color:var(--blue)}
-    .button,.nav-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 9px 22px rgba(40,120,181,.2);transition:.2s}
-    .button:hover,.nav-cta:hover{background:var(--navy);transform:translateY(-2px)}.hero{padding:88px 0 82px;background:radial-gradient(circle at 82% 18%,rgba(86,197,220,.2),transparent 30%),linear-gradient(135deg,#f4f8fc,#eaf3fb 52%,#f8fbfd)}
-    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:56px}.eyebrow{display:inline-flex;padding:7px 12px;border:1px solid #d5e6f4;border-radius:999px;color:#286b9e;background:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    h1{max-width:650px;margin:20px 0 18px;color:var(--navy);font-size:clamp(38px,5vw,62px);line-height:1.08;letter-spacing:-2.3px}.hero p{max-width:590px;margin:0 0 28px;color:#53657a;font-size:18px}
-    .actions{display:flex;flex-wrap:wrap;gap:14px}.button.secondary{color:var(--navy);background:#fff;border:1px solid #d8e3ee;box-shadow:none}.button.secondary:hover{color:#fff;background:var(--navy)}.hero-note{margin-top:17px;color:#718197;font-size:12px}
-    .visual{position:relative;min-height:390px;display:grid;place-items:center}.visual:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:linear-gradient(145deg,#c8e8f5,#e5f1fa)}
-    .phone{position:relative;width:225px;padding:10px;border:7px solid #172b43;border-radius:32px;background:#172b43;transform:rotate(5deg);box-shadow:0 28px 55px rgba(16,45,79,.25)}.phone img{display:block;width:100%;border-radius:17px}
-    .float-card{position:absolute;right:0;bottom:35px;max-width:205px;padding:15px 17px;border:1px solid #e6edf4;border-radius:16px;background:#fff;box-shadow:var(--shadow);font-size:13px;font-weight:700}.float-card span{display:block;color:#6b7b8e;font-size:11px;font-weight:500}
-    section{padding:78px 0}.section-head{max-width:690px;margin:0 auto 38px;text-align:center}.section-head .eyebrow{margin-bottom:13px}h2{margin:0 0 12px;color:var(--navy);font-size:clamp(28px,3.5vw,40px);line-height:1.2;letter-spacing:-1px}.section-head p{margin:0;color:var(--muted)}
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.feature{padding:25px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 8px 26px rgba(16,45,79,.045)}
-    .feature-icon{width:44px;height:44px;display:grid;place-items:center;margin-bottom:17px;border-radius:13px;color:var(--blue);background:#eaf4fb;font-size:21px}.feature h3{margin:0 0 7px;color:var(--navy);font-size:17px}.feature p{margin:0;color:var(--muted);font-size:14px}
-    .screens{background:var(--paper)}.shots{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.shot{overflow:hidden;padding:10px;border:1px solid #e1e8f0;border-radius:18px;background:#fff;box-shadow:var(--shadow)}.shot img{display:block;width:100%;height:auto;border-radius:11px}
-    .privacy-band{padding:0 0 78px;background:var(--paper)}.privacy-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:30px 34px;border-radius:20px;color:#fff;background:linear-gradient(120deg,var(--navy),#1d5685)}
-    .privacy-panel h2{margin:0 0 7px;color:#fff;font-size:25px}.privacy-panel p{margin:0;color:#d5e4f1;font-size:14px}.privacy-panel .button{flex-shrink:0;color:var(--navy);background:#fff;box-shadow:none}
-    .download{text-align:center;background:linear-gradient(180deg,#fff,#f3f8fc)}.download p{max-width:610px;margin:0 auto 25px;color:var(--muted)}
-    footer{padding:34px 0;color:#c8d6e4;background:#0b2038}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:22px}.footer-brand{color:#fff;font-weight:800}footer p{margin:5px 0 0;color:#9fb1c4;font-size:12px}.links{display:flex;flex-wrap:wrap;gap:18px}footer a{color:#c8d6e4;text-decoration:none;font-size:13px}
-    @media(max-width:800px){nav{gap:13px}nav a:not(.nav-cta){display:none}.hero{padding:60px 0}.hero-grid{grid-template-columns:1fr;gap:22px}.visual{min-height:330px}.phone{width:190px}.visual:before{width:280px;height:280px}.float-card{right:4%;bottom:15px}.features{grid-template-columns:1fr 1fr}.privacy-panel{align-items:flex-start;flex-direction:column}}
-    @media(max-width:540px){.wrap{width:min(100% - 30px,1120px)}.nav{min-height:66px}.brand{font-size:14px}.brand-mark{width:37px;height:37px}.nav-cta{padding:10px 12px;font-size:12px}h1{letter-spacing:-1.4px}.hero p{font-size:16px}section{padding:60px 0}.features,.shots{grid-template-columns:1fr}.feature{padding:21px}.privacy-panel{padding:25px}.footer-row{align-items:flex-start;flex-direction:column}}
+    :root {
+      --navy: #102d4f;
+      --blue: #2878b5;
+      --light: #f3f6fa;
+      --border: #d9e1ea;
+      --text: #263445;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 18px 0;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      color: #9ed5ff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #102d4f, #2878b5);
+      color: var(--white);
+      padding: 85px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      font-size: 1.15rem;
+    }
+
+    .play-button {
+      display: inline-block;
+      background: var(--white);
+      color: var(--navy);
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .play-button:hover {
+      background: #e8f3fc;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 65px 0;
+    }
+
+    section h2 {
+      color: var(--navy);
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .section-intro {
+      max-width: 760px;
+      text-align: center;
+      margin: 0 auto 35px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .feature {
+      background: var(--light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .feature h3 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    /* GALERIA ZRZUTÓW EKRANU */
+
+    .screenshots-section {
+      background: var(--light);
+    }
+
+    .gallery-wrapper {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .gallery {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--blue) var(--border);
+      padding: 12px 4px 20px;
+    }
+
+    .gallery-item {
+      flex: 0 0 85%;
+      max-width: 720px;
+      scroll-snap-align: center;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(16, 45, 79, 0.10);
+    }
+
+    .gallery-item img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      background: #e8edf3;
+    }
+
+    .gallery-button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border: none;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .gallery-button:hover {
+      background: var(--blue);
+    }
+
+    .gallery-button:focus-visible {
+      outline: 3px solid #f0b429;
+      outline-offset: 3px;
+    }
+
+    .gallery-button.prev {
+      left: -22px;
+    }
+
+    .gallery-button.next {
+      right: -22px;
+    }
+
+    .privacy {
+      background: var(--white);
+    }
+
+    .privacy-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .privacy-content p {
+      margin-bottom: 18px;
+    }
+
+    .text-link {
+      color: var(--blue);
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    footer {
+      background: var(--navy);
+      color: var(--white);
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 15px;
+    }
+
+    .footer-links a {
+      color: #c9e6ff;
+    }
+
+    @media (max-width: 700px) {
+      .header-content {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      section {
+        padding: 45px 0;
+      }
+
+      .gallery-item {
+        flex-basis: 92%;
+      }
+
+      .gallery-button {
+        width: 36px;
+        height: 36px;
+        font-size: 22px;
+      }
+
+      .gallery-button.prev {
+        left: 3px;
+      }
+
+      .gallery-button.next {
+        right: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html,
+      .gallery {
+        scroll-behavior: auto;
+      }
+    }
   </style>
 </head>
+
 <body>
-<header><div class="wrap nav">
-  <a class="brand" href="index.html" aria-label="Serwis HVAC – strona główna"><span class="brand-mark">❄</span><span>Serwis HVAC</span></a>
-  <nav aria-label="Nawigacja główna">
-    <a href="#funkcje">Funkcje</a><a href="#zrzuty">Zrzuty ekranu</a><a href="kontakt.html">Kontakt</a>
-    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=pl.lucas.myapplication" target="_blank" rel="noopener">Google Play ↗</a>
-  </nav>
-</div></header>
+
+<header>
+  <div class="container header-content">
+    <div class="logo">Serwis HVAC</div>
+
+    <nav aria-label="Menu główne">
+      <a href="#funkcje">Funkcje</a>
+      <a href="#zrzuty">Zrzuty ekranu</a>
+      <a href="#prywatnosc">Prywatność</a>
+      <a href="kontakt.html">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
 <main>
-  <section class="hero"><div class="wrap hero-grid">
-    <div><span class="eyebrow">Aplikacja dla branży HVAC</span>
-      <h1>Serwis HVAC.<br>Wszystko pod ręką.</h1>
-      <p>Praktyczne narzędzie dla serwisantów klimatyzacji, chłodnictwa i wentylacji. Organizuj pracę, prowadź dokumentację urządzeń i korzystaj z przydatnych narzędzi serwisowych – bezpośrednio na telefonie.</p>
-      <div class="actions"><a class="button" href="https://play.google.com/store/apps/details?id=pl.lucas.myapplication" target="_blank" rel="noopener">Pobierz z Google Play ↗</a><a class="button secondary" href="#funkcje">Poznaj możliwości</a></div>
-      <div class="hero-note">Aplikacja na urządzenia z systemem Android.</div>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Serwis HVAC</h1>
+
+      <p>
+        Praktyczna aplikacja mobilna dla serwisantów klimatyzacji,
+        chłodnictwa i pomp ciepła. Zarządzaj klientami, urządzeniami,
+        zleceniami oraz magazynem w jednym miejscu.
+      </p>
+
+      <a
+        class="play-button"
+        href="https://play.google.com/store/apps/details?id=pl.lucas.myapplication&hl=pl"
+        target="_blank"
+        rel="noopener noreferrer">
+        Pobierz z Google Play
+      </a>
     </div>
-    <div class="visual" aria-label="Podgląd aplikacji Serwis HVAC"><div class="phone">
-      <img src="https://play-lh.googleusercontent.com/mTgDaVnniaV39pc6TwlbdIFZg-RLkkDhbj_Wb1JZc-hIdMNKOTy7z_hZIyLXTzoGx3MHI0OJ9UFz7SAUtG-__w=w2560-h1440-rw" alt="Zrzut ekranu aplikacji Serwis HVAC">
-    </div><div class="float-card">🛠️ Twoje narzędzia serwisowe<span>Dokumentacja, zlecenia i funkcje pomocnicze w jednym miejscu</span></div></div>
-  </div></section>
+  </section>
 
-  <section id="funkcje"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Możliwości aplikacji</span><h2>Wsparcie w codziennej pracy serwisanta</h2><p>Najważniejsze informacje i narzędzia dostępne wtedy, gdy ich potrzebujesz.</p></div>
-    <div class="features">
-      <article class="feature"><div class="feature-icon">👥</div><h3>Klienci i urządzenia</h3><p>Porządkuj dane klientów oraz ewidencję obsługiwanych urządzeń.</p></article>
-      <article class="feature"><div class="feature-icon">🧰</div><h3>Zlecenia serwisowe</h3><p>Rejestruj wykonane prace i najważniejsze informacje z wizyt serwisowych.</p></article>
-      <article class="feature"><div class="feature-icon">📄</div><h3>Dokumentacja i raporty</h3><p>Przygotowuj dokumentację serwisową i raporty PDF.</p></article>
-      <article class="feature"><div class="feature-icon">📷</div><h3>Zdjęcia i OCR</h3><p>Dołączaj zdjęcia oraz korzystaj z odczytu informacji z tabliczek znamionowych.</p></article>
-      <article class="feature"><div class="feature-icon">🧮</div><h3>Kalkulatory HVAC</h3><p>Korzystaj z narzędzi pomocniczych przy pomiarach i pracach serwisowych.</p></article>
-      <article class="feature"><div class="feature-icon">📦</div><h3>Magazyn i części</h3><p>Kontroluj części i materiały wykorzystywane podczas realizacji zleceń.</p></article>
+  <section id="funkcje">
+    <div class="container">
+      <h2>Najważniejsze funkcje</h2>
+
+      <p class="section-intro">
+        Wszystko, czego potrzebujesz podczas codziennej pracy
+        serwisowej, w jednej aplikacji.
+      </p>
+
+      <div class="features">
+
+        <article class="feature">
+          <h3>Klienci i urządzenia</h3>
+          <p>
+            Przechowuj dane klientów, adresy oraz informacje
+            o obsługiwanych urządzeniach.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Zlecenia serwisowe</h3>
+          <p>
+            Twórz dokumentację prac, zapisuj wykonane czynności
+            i korzystaj z historii serwisowej.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Magazyn części</h3>
+          <p>
+            Kontroluj stany magazynowe oraz części wykorzystane
+            podczas realizacji zleceń.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Raporty PDF</h3>
+          <p>
+            Przygotowuj raporty serwisowe i dokumentację
+            wykonanych prac.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Kalkulatory HVAC</h3>
+          <p>
+            Korzystaj z przydatnych narzędzi i kalkulatorów
+            wspierających pracę serwisanta.
+          </p>
+        </article>
+
+        <article class="feature">
+          <h3>Zdjęcia i dokumentacja</h3>
+          <p>
+            Dodawaj zdjęcia do dokumentacji i zapisuj
+            najważniejsze informacje z wizyty.
+          </p>
+        </article>
+
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <section class="screens" id="zrzuty"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Zobacz aplikację</span><h2>Serwis HVAC w praktyce</h2><p>Przykładowe ekrany aplikacji dostępnej w Google Play.</p></div>
-    <div class="shots">
-      <div class="shot"><img src="https://play-lh.googleusercontent.com/mTgDaVnniaV39pc6TwlbdIFZg-RLkkDhbj_Wb1JZc-hIdMNKOTy7z_hZIyLXTzoGx3MHI0OJ9UFz7SAUtG-__w=w2560-h1440-rw" alt="Ekran aplikacji Serwis HVAC – widok pierwszy" loading="lazy"></div>
-      <div class="shot"><img src="https://play-lh.googleusercontent.com/nFRHBHI4EtLSBZyJVn-3vwn9MT5xBeHBDGTEg7Wf6yFl9GTRcily4aY4cPPUINxbGLmF587BflMPi79hJM2-Cw=w2560-h1440-rw" alt="Ekran aplikacji Serwis HVAC – widok drugi" loading="lazy"></div>
+  <section id="zrzuty" class="screenshots-section">
+    <div class="container">
+      <h2>Zrzuty ekranu</h2>
+
+      <p class="section-intro">
+        Zobacz, jak wygląda aplikacja Serwis HVAC.
+        Przesuwaj galerię lub użyj strzałek, aby obejrzeć kolejne ekrany.
+      </p>
+
+      <div class="gallery-wrapper">
+
+        <button
+          class="gallery-button prev"
+          type="button"
+          aria-label="Poprzedni zrzut ekranu"
+          onclick="scrollGallery(-1)">
+          &#8249;
+        </button>
+
+        <div class="gallery" id="screenshotGallery">
+
+          <div class="gallery-item">
+            <img
+              src="images/screenshot-1.png"
+              alt="Ekran aplikacji Serwis HVAC – zrzut ekranu 1"
+              loading="lazy">
+          </div>
+
+          <div class="gallery-item">
+            <img
+              src="images/screenshot-2.png"
+              alt="Ekran aplikacji Serwis HVAC – zrzut ekranu 2"
+              loading="lazy">
+          </div>
+
+        </div>
+
+        <button
+          class="gallery-button next"
+          type="button"
+          aria-label="Następny zrzut ekranu"
+          onclick="scrollGallery(1)">
+          &#8250;
+        </button>
+
+      </div>
     </div>
-  </div></section>
+  </section>
 
-  <div class="privacy-band"><div class="wrap"><div class="privacy-panel">
-    <div><h2>Informacje o prywatności i danych</h2><p>Przeczytaj politykę prywatności oraz instrukcję dotyczącą usuwania konta i danych.</p></div>
-    <a class="button" href="polityka-prywatnosci.html">Polityka prywatności →</a>
-  </div></div></div>
+  <section id="prywatnosc" class="privacy">
+    <div class="container privacy-content">
+      <h2>Prywatność i bezpieczeństwo</h2>
 
-  <section class="download"><div class="wrap">
-    <span class="eyebrow">Zacznij korzystać</span><h2>Wypróbuj Serwis HVAC</h2>
-    <p>Sprawdź aplikację i oceń, jak może usprawnić organizację Twojej codziennej pracy serwisowej.</p>
-    <a class="button" href="https://play.google.com/store/apps/details?id=pl.lucas.myapplication" target="_blank" rel="noopener">Otwórz w Google Play ↗</a>
-  </div></section>
+      <p>
+        Aplikacja Serwis HVAC wykorzystuje rozwiązania mające
+        na celu ochronę danych użytkowników. Szczegółowe informacje
+        dotyczące przetwarzania danych znajdują się w polityce prywatności.
+      </p>
+
+      <p>
+        Kopie zapasowe aplikacji są zabezpieczane hasłem
+        i szyfrowane.
+      </p>
+
+      <p>
+        <a class="text-link" href="polityka-prywatnosci.html">
+          Przeczytaj politykę prywatności
+        </a>
+      </p>
+
+      <p>
+        <a class="text-link" href="usuwanie-konta.html">
+          Informacje o usuwaniu konta
+        </a>
+      </p>
+    </div>
+  </section>
+
 </main>
-<footer><div class="wrap footer-row">
-  <div><div class="footer-brand">Serwis HVAC <span style="font-weight:400">· LuCaS</span></div><p>Projekt hobbystyczny. © <span id="year">2026</span> Serwis HVAC</p></div>
-  <div class="links"><a href="kontakt.html">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="usuwanie-konta.html">Usuwanie konta</a><a href="https://play.google.com/store/apps/details?id=pl.lucas.myapplication" target="_blank" rel="noopener">Google Play</a></div>
-</div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-</body></html>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Serwis HVAC. Wszelkie prawa zastrzeżone.</p>
+    <p>Aplikacja stworzona z pasji do branży HVAC.</p>
+
+    <div class="footer-links">
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <a href="usuwanie-konta.html">Usuwanie konta</a>
+      <a href="kontakt.html">Kontakt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function scrollGallery(direction) {
+    const gallery = document.getElementById("screenshotGallery");
+    const item = gallery.querySelector(".gallery-item");
+
+    if (!item) return;
+
+    const gap = parseFloat(getComputedStyle(gallery).columnGap) || 0;
+    const distance = item.getBoundingClientRect().width + gap;
+
+    gallery.scrollBy({
+      left: direction * distance,
+      behavior: "smooth"
+    });
+  }
+</script>
+
+</body>
+</html>
