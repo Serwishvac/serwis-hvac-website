@@ -1,11 +1,49 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Instrukcja usuwania konta i danych w aplikacji Serwis HVAC."><meta name="theme-color" content="#102d4f"><title>Usuwanie konta | Serwis HVAC</title>
-<style>:root{--navy:#102d4f;--blue:#2878b5;--ink:#172b3e;--muted:#607286;--line:#dce5ed;--bg:#f4f7fa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}.top{background:var(--navy);color:#fff;padding:17px 22px}.nav{max-width:900px;margin:auto;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap}.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:.08em}.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{color:#eaf4ff;text-decoration:none}.wrap{max-width:850px;margin:38px auto;padding:0 20px 60px}.paper{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,44px)}h1,h2{color:var(--navy);line-height:1.25}h1{font-size:clamp(2rem,4vw,2.6rem)}h2{font-size:1.3rem;margin:2em 0 .5em}li,p{line-height:1.7}.warning{border:1px solid #e6bd67;background:#fff8e8;color:#624915;border-radius:12px;padding:16px;margin:22px 0}.btn{display:inline-block;margin:12px 0;padding:13px 20px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}.footer{padding:24px;text-align:center;color:var(--muted)}a{color:var(--blue)}</style></head>
-<body><header class="top"><nav class="nav"><a class="brand" href="index.html">SERWIS HVAC</a><div class="navlinks"><a href="index.html">Strona główna</a><a href="kontakt.html">Kontakt</a><a href="polityka-prywatnosci.html">Prywatność</a></div></nav></header>
-<main class="wrap"><article class="paper"><p>Informacje dla użytkowników</p><h1>Usuwanie konta w aplikacji Serwis HVAC</h1><p>Użytkownik może usunąć konto powiązane z aplikacją Serwis HVAC oraz dane zapisane lokalnie w aplikacji.</p>
-<h2>1. Usunięcie konta w aplikacji</h2><ol><li>Otwórz aplikację Serwis HVAC.</li><li>Przejdź do ustawień lub sekcji zarządzania kontem.</li><li>Wybierz opcję „Usuń konto”.</li><li>Przeczytaj ostrzeżenie i potwierdź operację.</li></ol><p>Po prawidłowym zakończeniu operacji konto Firebase Authentication zostanie usunięte, a lokalna baza danych aplikacji zostanie wyczyszczona.</p>
-<div class="warning"><strong>Uwaga: operacja jest nieodwracalna.</strong> Usunięcie lokalnej bazy może spowodować utratę klientów, urządzeń, zleceń, zdjęć i dokumentacji. Przed usunięciem wyeksportuj materiały, które chcesz zachować.</div>
-<h2>2. Kopie zapasowe .hvac</h2><p>Pliki kopii zapasowych .hvac są szyfrowane i zabezpieczone hasłem użytkownika. Usunięcie konta i lokalnej bazy nie usuwa automatycznie kopii zapisanych wcześniej poza Aplikacją. Usuń je samodzielnie z pamięci urządzenia, komputera, chmury lub innych lokalizacji, w których je przechowujesz.</p>
-<h2>3. Zgłoszenie żądania przez stronę</h2><p>Jeśli nie możesz skorzystać z funkcji w Aplikacji, możesz wysłać żądanie na adres <a href="mailto:serwishvac.app@gmail.com?subject=Żądanie%20usunięcia%20konta%20Serwis%20HVAC">serwishvac.app@gmail.com</a>. Podaj adres e-mail powiązany z kontem i napisz, że żądasz jego usunięcia. Nie przesyłaj hasła, kodów logowania ani tokenów.</p><a class="btn" href="mailto:serwishvac.app@gmail.com?subject=Żądanie%20usunięcia%20konta%20Serwis%20HVAC&body=Proszę%20o%20usunięcie%20mojego%20konta%20w%20aplikacji%20Serwis%20HVAC.%0AAdres%20e-mail%20konta:%20">Wyślij żądanie usunięcia konta</a><p>Wiadomość otworzy domyślny program pocztowy użytkownika. Żądanie powinno zostać zweryfikowane przed wykonaniem.</p>
-<h2>4. Zakres usuwania</h2><ul><li>konto użytkownika w Firebase Authentication;</li><li>dane aplikacji zapisane w lokalnej bazie na urządzeniu, w tym dane klientów, urządzeń, zleceń i dokumentacji.</li></ul><p>Usunięcie nie obejmuje automatycznie kopii .hvac przechowywanych poza Aplikacją ani plików wcześniej udostępnionych innym osobom. Dane przetwarzane niezależnie przez Google mogą podlegać odrębnym zasadom Google.</p>
-<h2>5. Kontakt</h2><p>W sprawach dotyczących usuwania konta: <a href="mailto:serwishvac.app@gmail.com">serwishvac.app@gmail.com</a>.</p><p><a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="kontakt.html">Kontakt z autorem</a></p></article></main><footer class="footer">© Serwis HVAC · <a href="polityka-prywatnosci.html">Polityka prywatności</a> · <a href="usuwanie-konta.html">Usuwanie konta</a> · <a href="kontakt.html">Kontakt</a></footer></body></html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102d4f">
+<meta name="description" content="Informacje o usuwaniu konta i danych z aplikacji Serwis HVAC.">
+<title>Usuwanie konta – Serwis HVAC</title>
+<style>
+:root{--navy:#102d4f;--blue:#2878b5;--ink:#172638;--muted:#607086;--bg:#f4f7fb;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Arial,sans-serif}.wrap{width:min(820px,calc(100% - 32px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0}a{color:var(--blue);overflow-wrap:anywhere}.brand{color:var(--navy);text-decoration:none;font-weight:800}
+main{padding:42px 0 64px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,44px);box-shadow:0 12px 35px rgba(16,45,79,.06)}
+h1,h2{color:var(--navy);line-height:1.25}h1{font-size:clamp(30px,5vw,42px);margin:0 0 14px}h2{font-size:21px;margin:28px 0 8px}.alert{padding:16px 18px;border-left:4px solid #d18a26;background:#fff7e9;border-radius:8px;margin:22px 0}
+.button{display:inline-block;margin:12px 0;padding:13px 20px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700}.small{font-size:13px;color:var(--muted)}footer{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+</style></head>
+<body><header><div class="wrap"><nav><a class="brand" href="index.html">❄ Serwis HVAC</a><span><a href="index.html">Strona główna</a> · <a href="polityka-prywatnosci.html">Polityka prywatności</a></span></nav></div></header>
+<main class="wrap"><article class="card">
+<h1>Usuwanie konta i danych</h1>
+<p>Ta strona opisuje sposób usunięcia konta używanego w aplikacji mobilnej <strong>Serwis HVAC</strong>.</p>
+<div class="alert"><strong>Uwaga:</strong> usunięcie konta i lokalnych danych jest działaniem nieodwracalnym. Przed rozpoczęciem zapisz potrzebne informacje i wykonaj kopię zapasową, jeśli chcesz zachować dokumentację.</div>
+
+<h2>1. Usunięcie konta bezpośrednio w aplikacji</h2>
+<ol>
+<li>Otwórz aplikację Serwis HVAC i zaloguj się na konto, którego dotyczy żądanie.</li>
+<li>Przejdź do ustawień aplikacji i wybierz funkcję usunięcia konta.</li>
+<li>Zapoznaj się z ostrzeżeniem i potwierdź operację zgodnie z komunikatami wyświetlanymi w aplikacji.</li>
+</ol>
+<p>Funkcja usuwania konta jest przeznaczona do usunięcia konta Firebase oraz wyczyszczenia lokalnej bazy danych aplikacji na urządzeniu, na którym wykonano operację. Dostępność i przebieg procesu mogą zależeć od wersji aplikacji.</p>
+
+<h2>2. Żądanie usunięcia przez e-mail</h2>
+<p>Jeśli nie możesz skorzystać z aplikacji, możesz wysłać prośbę na adres kontaktowy. W wiadomości podaj adres e-mail lub identyfikator konta powiązany z aplikacją i napisz, że prosisz o usunięcie konta Serwis HVAC. Nie przesyłaj hasła ani innych danych uwierzytelniających.</p>
+<a class="button" href="mailto:serwishvac.app@gmail.com?subject=Pro%C5%9Bba%20o%20usuni%C4%99cie%20konta%20Serwis%20HVAC&body=Prosz%C4%99%20o%20usuni%C4%99cie%20mojego%20konta%20Serwis%20HVAC.%0D%0AAdres%20e-mail%20lub%20identyfikator%20konta%3A%20">Wyślij prośbę o usunięcie konta</a>
+<p class="small">Przycisk otwiera program pocztowy skonfigurowany na urządzeniu. Jeśli nie masz skonfigurowanej poczty, wyślij wiadomość ręcznie na: <a href="mailto:serwishvac.app@gmail.com">serwishvac.app@gmail.com</a>.</p>
+
+<h2>3. Co obejmuje usunięcie</h2>
+<ul>
+<li>Usunięcie konta użytkownika z Firebase – zgodnie z mechanizmem dostępnym w aplikacji.</li>
+<li>Wyczyszczenie lokalnej bazy danych aplikacji na urządzeniu, na którym wykonano operację.</li>
+<li>Usunięcie danych lokalnych nie obejmuje plików eksportu i kopii zapasowych zapisanych poza aplikacją.</li>
+</ul>
+
+<h2>4. Kopie zapasowe i dane u dostawców</h2>
+<p>Pliki kopii zapasowych z rozszerzeniem .hvac są przechowywane przez użytkownika poza aplikacją. Są zabezpieczane hasłem i szyfrowane. Usunięcie konta nie kasuje automatycznie takich plików – należy usunąć je samodzielnie z pamięci urządzenia, komputera lub innych miejsc, w których zostały zapisane.</p>
+<p>Niektóre dane techniczne, rozliczeniowe lub wymagane prawem mogą być nadal przechowywane przez dostawców usług, takich jak Google, zgodnie z ich zasadami i obowiązującymi przepisami.</p>
+
+<h2>5. Kontakt</h2>
+<p>W sprawach dotyczących usuwania konta napisz na <a href="mailto:serwishvac.app@gmail.com">serwishvac.app@gmail.com</a>.</p>
+<p class="small">Informacje o przetwarzaniu danych znajdują się w <a href="polityka-prywatnosci.html">Polityce prywatności</a>.</p>
+<p><a href="index.html">← Wróć na stronę główną</a></p>
+</article></main><footer>Serwis HVAC · Projekt hobbystyczny LuCaS</footer></body></html>
