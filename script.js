@@ -32,3 +32,101 @@ if (contactForm) {
     window.location.href = mailto;
   });
 }
+
+const GITHUB_REPO = "Serwishvac/serwis-hvac-website";
+
+async function loadScreenshots() {
+  const gallery = document.getElementById("screenshotGallery");
+
+  try {
+    // Pobranie informacji o repozytorium
+    const repoResponse = await fetch(
+      `https://api.github.com/repos/${GITHUB_REPO}`
+    );
+
+    if (!repoResponse.ok) {
+      throw new Error("Nie można odczytać repozytorium GitHub");
+    }
+
+    const repo = await repoResponse.json();
+    const branch = repo.default_branch;
+
+    // Pobranie zawartości katalogu images
+    const response = await fetch(
+      `https://api.github.com/repos/${GITHUB_REPO}/contents/images?ref=${branch}`
+    );
+
+    if (!response.ok) {
+      throw new Error("Nie można odczytać katalogu images");
+    }
+
+    const files = await response.json();
+
+    // Dozwolone formaty grafik
+    const extensions = /\.(png|jpe?g|webp|gif)$/i;
+
+    const images = files
+      .filter(file =>
+        file.type === "file" &&
+        extensions.test(file.name)
+      )
+      .sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, {
+          numeric: true,
+          sensitivity: "base"
+        })
+      );
+
+    gallery.innerHTML = "";
+
+    if (images.length === 0) {
+      gallery.innerHTML =
+        '<p class="gallery-loading">Brak zrzutów ekranu.</p>';
+      return;
+    }
+
+    images.forEach(file => {
+      const figure = document.createElement("figure");
+      figure.className = "gallery-item";
+
+      const img = document.createElement("img");
+      img.src = file.download_url;
+      img.alt = "Serwis HVAC – " + file.name;
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      figure.appendChild(img);
+      gallery.appendChild(figure);
+    });
+
+  } catch (error) {
+    console.error("Błąd galerii:", error);
+
+    gallery.innerHTML =
+      '<p class="gallery-loading">' +
+      'Nie udało się załadować zrzutów ekranu.' +
+      '</p>';
+  }
+}
+
+// Przewijanie galerii
+function scrollGallery(direction) {
+  const gallery = document.getElementById("screenshotGallery");
+  const item = gallery.querySelector(".gallery-item");
+
+  if (!item) return;
+
+  const gap = parseFloat(
+    getComputedStyle(gallery).columnGap
+  ) || 0;
+
+  const distance = item.offsetWidth + gap;
+
+  gallery.scrollBy({
+    left: direction * distance,
+    behavior: "smooth"
+  });
+}
+
+// Uruchomienie galerii
+document.addEventListener("DOMContentLoaded", loadScreenshots);
