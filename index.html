@@ -306,6 +306,118 @@
         scroll-behavior: auto;
       }
     }
+    
+/* GALERIA ZRZUTÓW EKRANU */
+
+.screenshots-section {
+  background: #f3f6fa;
+}
+
+.gallery-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 30px auto;
+}
+
+.gallery {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: #2878b5 transparent;
+  padding: 15px 5px 20px;
+}
+
+.gallery::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery::-webkit-scrollbar-thumb {
+  background: #2878b5;
+  border-radius: 10px;
+}
+
+.gallery-item {
+  flex: 0 0 85%;
+  max-width: 760px;
+  scroll-snap-align: center;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.gallery-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: #102d4f;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.gallery-button:hover {
+  background: #2878b5;
+}
+
+.gallery-button.prev {
+  left: -20px;
+}
+
+.gallery-button.next {
+  right: -20px;
+}
+
+.gallery-loading {
+  text-align: center;
+  width: 100%;
+  color: #64748b;
+}
+
+@media(max-width:700px) {
+  .gallery-item {
+    flex-basis: 95%;
+  }
+
+  .gallery {
+    gap: 15px;
+  }
+
+  .gallery-button {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .gallery-button.prev {
+    left: 3px;
+  }
+
+  .gallery-button.next {
+    right: 3px;
+  }
+}
+
   </style>
 </head>
 
@@ -409,54 +521,41 @@
     </div>
   </section>
 
-  <section id="zrzuty" class="screenshots-section">
-    <div class="container">
-      <h2>Zrzuty ekranu</h2>
+  
+<section id="zrzuty" class="screenshots-section">
+  <div class="container">
 
-      <p class="section-intro">
-        Zobacz, jak wygląda aplikacja Serwis HVAC.
-        Przesuwaj galerię lub użyj strzałek, aby obejrzeć kolejne ekrany.
-      </p>
+    <h2>Zrzuty ekranu aplikacji</h2>
 
-      <div class="gallery-wrapper">
+    <p class="section-intro">
+      Poznaj możliwości aplikacji Serwis HVAC.
+    </p>
 
-        <button
-          class="gallery-button prev"
-          type="button"
-          aria-label="Poprzedni zrzut ekranu"
-          onclick="scrollGallery(-1)">
-          &#8249;
-        </button>
+    <div class="gallery-wrapper">
 
-        <div class="gallery" id="screenshotGallery">
+      <button class="gallery-button prev"
+        type="button"
+        aria-label="Poprzednie zdjęcia"
+        onclick="scrollGallery(-1)">
+        &#10094;
+      </button>
 
-          <div class="gallery-item">
-            <img
-              src="images/screenshot-1.png"
-              alt="Ekran aplikacji Serwis HVAC – zrzut ekranu 1"
-              loading="lazy">
-          </div>
-
-          <div class="gallery-item">
-            <img
-              src="images/screenshot-2.png"
-              alt="Ekran aplikacji Serwis HVAC – zrzut ekranu 2"
-              loading="lazy">
-          </div>
-
-        </div>
-
-        <button
-          class="gallery-button next"
-          type="button"
-          aria-label="Następny zrzut ekranu"
-          onclick="scrollGallery(1)">
-          &#8250;
-        </button>
-
+      <div class="gallery" id="screenshotGallery">
+        <p class="gallery-loading">Ładowanie zrzutów ekranu...</p>
       </div>
+
+      <button class="gallery-button next"
+        type="button"
+        aria-label="Następne zdjęcia"
+        onclick="scrollGallery(1)">
+        &#10095;
+      </button>
+
     </div>
-  </section>
+
+  </div>
+</section>
+
 
   <section id="prywatnosc" class="privacy">
     <div class="container privacy-content">
