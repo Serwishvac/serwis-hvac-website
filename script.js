@@ -53,7 +53,7 @@ async function loadScreenshots() {
 
     // Pobranie zawartości katalogu images
     const response = await fetch(
-      `https://api.github.com/repos/${GITHUB_REPO}/contents/images?ref=${branch}`
+      `https://api.github.com/repos/${GITHUB_REPO}/images/images?ref=${branch}`
     );
 
     if (!response.ok) {
